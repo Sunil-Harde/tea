@@ -1,24 +1,32 @@
-import mongoose from 'mongoose';
-import dns from 'dns';
-import { autoSeedAdmin } from '../utils/autoSeedAdmin.js';
 
-// Configure reliable DNS servers for Atlas SRV resolution
-try {
-  dns.setServers(['8.8.8.8', '1.1.1.1']);
-} catch (e) {
-  // ignore if runtime doesn't allow setting DNS servers
-}
+import mongoose from 'mongoose';
+import { autoSeedAdmin } from '../utils/autoSeedAdmin.js';
 
 export const connectDB = async () => {
   try {
-    const mongoUri = process.env.MONGO_URI || 'mongodb://localhost:27017/tiranga_tea';
-    const conn = await mongoose.connect(mongoUri);
-    console.log(`[Database] MongoDB Connected: ${conn.connection.host}`);
+    const mongoUri = process.env.MONGO_URI;
 
-    // Automatically seed/verify default admin on connection
+    if (!mongoUri) {
+      throw new Error('MONGO_URI is missing from environment variables');
+    }
+
+    const conn = await mongoose.connect(mongoUri);
+
+    console.log(
+      `[Database] MongoDB Connected: ${conn.connection.host}`
+    );
+
+    // Seed or verify default admin
     await autoSeedAdmin();
+
+    console.log('[Database] Admin verification completed');
+
+    return conn;
   } catch (error) {
-    console.error(`[Database Error] Connection Failed: ${error.message}`);
-    process.exit(1);
+    console.error(
+      `[Database Error] Connection Failed: ${error.message}`
+    );
+
+    throw error;
   }
 };

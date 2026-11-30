@@ -1,7 +1,9 @@
+
+import 'dotenv/config';
 import express from 'express';
-import dotenv from 'dotenv';
 import cors from 'cors';
 import morgan from 'morgan';
+
 import { connectDB } from './config/db.js';
 import { notFound, errorHandler } from './middleware/errorMiddleware.js';
 
@@ -13,25 +15,27 @@ import paymentRoutes from './routes/paymentRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
 import settingRoutes from './routes/settingRoutes.js';
 
-dotenv.config();
-connectDB();
-
 const app = express();
 
+// Frontend URLs allowed to access the backend
+const frontendUrl = process.env.FRONTEND_URL
+  ?.trim()
+  .replace(/\/$/, '');
+
 const allowedOrigins = [
-  'http://localhost:5173',
   'http://localhost:3000',
-  process.env.FRONTEND_URL,
-  'https://healthy-tea-snacks-project-9yt1.vercel.app',
+  'http://localhost:5173',
+  frontendUrl,
 ].filter(Boolean);
 
 const corsOptions = {
-  origin: function (origin, callback) {
+  origin: (origin, callback) => {
     if (!origin || allowedOrigins.includes(origin)) {
-      callback(null, true);
-    } else {
-      callback(new Error('Not allowed by CORS'));
+      return callback(null, true);
     }
+
+    console.error(`CORS blocked origin: ${origin}`);
+    return callback(new Error('Not allowed by CORS'));
   },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
@@ -39,7 +43,6 @@ const corsOptions = {
 };
 
 app.use(cors(corsOptions));
-app.options('*', cors(corsOptions));
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -48,6 +51,7 @@ if (process.env.NODE_ENV !== 'production') {
   app.use(morgan('dev'));
 }
 
+// Root API
 app.get('/', (req, res) => {
   res.status(200).json({
     message: 'Welcome to Tiranga Tea & Healthy Snacks API',
@@ -55,6 +59,7 @@ app.get('/', (req, res) => {
   });
 });
 
+// Health check
 app.get('/api/health', (req, res) => {
   res.status(200).json({
     status: 'online',
@@ -64,6 +69,7 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+// API Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/categories', categoryRoutes);
@@ -72,12 +78,26 @@ app.use('/api/payment', paymentRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/settings', settingRoutes);
 
+// Error handling
 app.use(notFound);
 app.use(errorHandler);
 
-const PORT = process.env.PORT || 5000;
+// Start server only after MongoDB connects
+const startServer = async () => {
+  try {
+    await connectDB();
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-  console.log('Allowed Origins:', allowedOrigins);
-});
+    const PORT = process.env.PORT || 5000;
+
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+      console.log('Environment:', process.env.NODE_ENV);
+      console.log('Allowed Origins:', allowedOrigins);
+    });
+  } catch (error) {
+    console.error('Server startup failed:', error);
+    process.exit(1);
+  }
+};
+
+startServer();
