@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" fill="none" width="280" height="64">
+  <defs>
+    <!-- Emblem Tricolour Gradient Border for Dark Theme -->
+    <linearGradient id="tirangaBorderDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF9933" />
+      <stop offset="50%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+
+    <!-- Teacup Interior Glow -->
+    <linearGradient id="cupGradDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#064E3B" />
+    </linearGradient>
+
+    <!-- Glowing Drop Shadow for High Visibility in Dark Mode -->
+    <filter id="shadowDark" x="-15%" y="-15%" width="135%" height="135%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#10B981" flood-opacity="0.25" />
+    </filter>
+  </defs>
+
+  <!-- Left Emblem Container -->
+  <g transform="translate(6, 6)" filter="url(#shadowDark)">
+    <!-- Outer Glow Tricolour Ring -->
+    <rect x="0" y="0" width="52" height="52" rx="16" fill="url(#tirangaBorderDark)" />
+    <!-- Inner Dark Slate Shield with Subtle Gradient -->
+    <rect x="2" y="2" width="48" height="48" rx="14" fill="#0F172A" />
+
+    <!-- Saffron Steam Waves -->
+    <path d="M22 14 C22 11 24 9.5 25 8" stroke="#FFA040" stroke-width="2.2" stroke-linecap="round" fill="none" />
+    <path d="M28 14.5 C28 12.2 30 11 31 9.5" stroke="#FFA040" stroke-width="2" stroke-linecap="round" fill="none" />
+
+    <!-- Organic Sprouting Tea Leaves (Vibrant Emerald & Saffron) -->
+    <!-- Left Leaf -->
+    <path d="M26 23 C22.5 18.5 17.5 17.5 14 19 C14 22.5 17.5 24.5 21 24" fill="#34D399" />
+    <!-- Right Saffron Leaf -->
+    <path d="M26 23 C29 17.5 34 16 37 17.5 C37 21 34 23.5 30 23.5" fill="#FFB055" />
+    <!-- Leaf Center Rib -->
+    <path d="M26 23 L18 19.5" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" opacity="0.8" />
+    <path d="M26 23 L33.5 18" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" opacity="0.8" />
+
+    <!-- Tea Cup Body (Crisp White outline + Emerald core) -->
+    <path d="M14 23 H38 C38 23 37.2 36 26 36 C14.8 36 14 23 14 23 Z" fill="url(#cupGradDark)" stroke="#FFFFFF" stroke-width="1.6" />
+
+    <!-- Tricolour Ribbon on Cup -->
+    <path d="M15.5 27 H36.5" stroke="#FFA040" stroke-width="1.5" stroke-linecap="round" />
+    <path d="M16.5 29.2 H35.5" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" />
+    <path d="M17.5 31.4 H34.5" stroke="#34D399" stroke-width="1.5" stroke-linecap="round" />
+
+    <!-- Cup Handle in Crisp White -->
+    <path d="M37 25 C40.5 25 42 27 42 29 C42 31 40 33 36.5 33" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" fill="none" />
+
+    <!-- Golden Saucer Line -->
+    <path d="M12 39 C18 41.5 34 41.5 40 39" stroke="#F59E0B" stroke-width="2.6" stroke-linecap="round" fill="none" />
+  </g>
+
+  <!-- Brand Typography (Dark Theme: High Contrast White & Radiant Accents) -->
+  <!-- Primary Brand Name "TIRANGA" in Pure Luminous White -->
+  <text x="70" y="35" font-family="Playfair Display, Georgia, serif" font-size="27" font-weight="900" letter-spacing="1.5" fill="#FFFFFF">
+    TIRANGA
+  </text>
+  <!-- Saffron Accent Dot -->
+  <circle cx="216" cy="25" r="3.2" fill="#FFA040" />
+
+  <!-- Subtitle "TEA & HEALTHY SNACKS" in Honey-Gold & Emerald -->
+  <text x="71" y="49" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.8" font-weight="800" letter-spacing="2.6" fill="#FBBF24">
+    TEA &amp; HEALTHY SNACKS
+  </text>
+</svg>

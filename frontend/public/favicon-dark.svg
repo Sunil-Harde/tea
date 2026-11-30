@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="favTirangaDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF9933" />
+      <stop offset="50%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+    <linearGradient id="favCupDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#064E3B" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#favTirangaDark)" />
+  <rect x="4.5" y="4.5" width="55" height="55" rx="16" fill="#0F172A" />
+  <!-- Steam -->
+  <path d="M26 15 C26 11 29 9 30 7" stroke="#FFA040" stroke-width="2.8" stroke-linecap="round" fill="none" />
+  <path d="M34 16 C34 13 37 11 38 9" stroke="#FFA040" stroke-width="2.4" stroke-linecap="round" fill="none" />
+  <!-- Leaves -->
+  <path d="M32 26 C28 20 22 19 18 21 C18 25 22 28 26 27" fill="#34D399" />
+  <path d="M32 26 C36 19 42 17 46 19 C46 23 42 26 37 26.5" fill="#FFB055" />
+  <!-- Teacup -->
+  <path d="M16 26 H48 C48 26 47 43 32 43 C17 43 16 26 16 26 Z" fill="url(#favCupDark)" stroke="#FFFFFF" stroke-width="2" />
+  <!-- Tricolour Stripes -->
+  <path d="M18 31 H46" stroke="#FFA040" stroke-width="2" stroke-linecap="round" />
+  <path d="M19 34 H45" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" />
+  <path d="M20 37 H44" stroke="#34D399" stroke-width="2" stroke-linecap="round" />
+  <!-- Handle -->
+  <path d="M47 28 C52 28 54 31 54 34 C54 37 51 40 46 40" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" fill="none" />
+  <!-- Saucer -->
+  <path d="M14 47 C22 50.5 42 50.5 50 47" stroke="#F59E0B" stroke-width="3.2" stroke-linecap="round" fill="none" />
+</svg>

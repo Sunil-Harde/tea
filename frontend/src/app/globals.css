@@ -1,0 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary: 20 83 45;       /* #14532D */
+    --secondary: 34 197 94;    /* #22C55E */
+    --accent: 251 191 36;      /* #FBBF24 */
+    --cream: 255 253 247;      /* #FFFDF7 */
+    --charcoal: 31 41 55;      /* #1F2937 */
+  }
+
+  .dark {
+    --primary: 16 185 129;     /* #10B981 */
+    --secondary: 34 197 94;
+    --accent: 245 158 11;      /* #F59E0B */
+    --cream: 15 23 42;         /* #0F172A */
+    --charcoal: 248 250 252;   /* #F8FAFC */
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #FFFDF7;
+    color: #1F2937;
+    font-family: 'Poppins', 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .dark body {
+    background-color: #0F172A;
+    color: #F8FAFC;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: 'Outfit', 'Poppins', sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  /* Responsive clamp font sizes */
+  .title-hero {
+    font-size: clamp(2rem, 5.5vw, 3.75rem);
+    line-height: 1.15;
+  }
+
+  .title-section {
+    font-size: clamp(1.5rem, 3.5vw, 2.35rem);
+    line-height: 1.25;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #F4EFE9;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #0B1120;
+}
+::-webkit-scrollbar-thumb {
+  background: #86EFAC;
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #1E3A8A;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #14532D;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #10B981;
+}
+
+/* Glassmorphism */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(251, 191, 36, 0.25);
+}
+
+.dark .glass-panel {
+  background: rgba(30, 41, 59, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(51, 65, 85, 0.5);
+}
+
+.glass-dark {
+  background: rgba(20, 83, 45, 0.95);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+/* Luxury gold border and gradients */
+.gold-gradient-text {
+  background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 50%, #D97706 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-gradient-bg {
+  background: linear-gradient(135deg, #FBBF24 0%, #FCD34D 50%, #F59E0B 100%);
+}
+
+/* Gradient Green Buttons with Touch Targets >= 44px */
+.btn-gradient-green {
+  background: linear-gradient(135deg, #14532D 0%, #15803D 50%, #22C55E 100%);
+  color: #FFFFFF;
+  min-height: 44px;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.btn-gradient-green:hover {
+  background: linear-gradient(135deg, #0F331E 0%, #14532D 50%, #16A34A 100%);
+  box-shadow: 0 8px 25px -4px rgba(20, 83, 45, 0.45);
+  transform: translateY(-1px);
+}
+.btn-gradient-green:active {
+  transform: scale(0.97);
+}
+
+.dark .btn-gradient-green {
+  background: linear-gradient(135deg, #10B981 0%, #059669 60%, #047857 100%);
+}
+.dark .btn-gradient-green:hover {
+  box-shadow: 0 8px 25px -4px rgba(16, 185, 129, 0.4);
+}
+
+.emerald-gradient-bg {
+  background: linear-gradient(145deg, #14532D 0%, #166534 60%, #0F331E 100%);
+}
+.dark .emerald-gradient-bg {
+  background: linear-gradient(145deg, #064E3B 0%, #047857 60%, #065F46 100%);
+}
+
+/* Shimmer Loading Skeleton */
+.shimmer-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(229, 231, 235, 0.6) 0%,
+    rgba(243, 244, 246, 0.9) 50%,
+    rgba(229, 231, 235, 0.6) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite;
+}
+
+.dark .shimmer-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(30, 41, 59, 0.8) 0%,
+    rgba(51, 65, 85, 0.8) 50%,
+    rgba(30, 41, 59, 0.8) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite;
+}
+
+/* Floating leaves animations */
+@keyframes floatingLeaf {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(8deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+.animate-floating-leaf {
+  animation: floatingLeaf 4s ease-in-out infinite;
+}
