@@ -37,7 +37,7 @@ export const AdminSidebar: React.FC<{ isOpen: boolean; onClose: () => void }> = 
 
   const currentTab = searchParams.get('tab');
 
-  
+   
 
   // Exactly 16 items as specified in requirements
   const menuItems = [

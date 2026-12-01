@@ -193,6 +193,7 @@ export default function HomePage() {
       </section>
 
       {/* 3. Shop By Category (4 Categories Only) */}
+      {/* 3. Shop By Category (4 Categories Only) */}
       <section className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 sm:mb-8 gap-3 sm:gap-4">
           <div>
@@ -213,35 +214,53 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 lg:gap-6">
-          {categories.map((cat) => (
-            <Link
-              key={cat._id}
-              href={`/shop?category=${cat.slug}`}
-              className="group bg-white dark:bg-dark-card rounded-2xl sm:rounded-3xl p-3 sm:p-5 border border-tea-sage/20 dark:border-dark-border hover:border-tea-gold/50 dark:hover:border-amber-500/50 shadow-card dark:shadow-card-dark hover:shadow-luxury dark:hover:shadow-luxury-dark transition-all text-center flex flex-col items-center"
-            >
-              <div className="relative w-full aspect-square rounded-xl sm:rounded-2xl overflow-hidden bg-tea-cream/60 dark:bg-slate-800 mb-2.5 sm:mb-3.5">
-                <Image
-                  src={
-                    cat.image ||
-                    `/images/icons/${cat.slug}.webp`
-                  }
-                  alt={cat.name}
-                  fill
-                  className="object-cover group-hover:scale-110 transition duration-500"
-                />
+        {loading ? (
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 lg:gap-6">
+            {[1, 2, 3, 4].map((i) => (
+              <div
+                key={i}
+                className="bg-white dark:bg-dark-card rounded-2xl sm:rounded-3xl p-3 sm:p-5 border border-tea-sage/20 dark:border-dark-border shadow-card dark:shadow-card-dark flex flex-col items-center animate-pulse"
+              >
+                <div className="w-full aspect-square rounded-xl sm:rounded-2xl bg-tea-cream/70 dark:bg-slate-800 mb-2.5 sm:mb-3.5" />
+                <div className="h-4 w-24 sm:w-32 rounded-md bg-gray-200 dark:bg-slate-700" />
+                <div className="h-3 w-32 sm:w-40 rounded-md bg-gray-100 dark:bg-slate-800 mt-1.5 sm:mt-2" />
+                <div className="h-3 w-12 rounded-md bg-tea-mint dark:bg-slate-700 mt-2 sm:mt-2.5" />
               </div>
-              <h3 className="font-serif font-bold text-xs sm:text-base text-tea-dark dark:text-dark-text group-hover:text-tea-forest dark:group-hover:text-emerald-400 transition line-clamp-1">
-                {cat.name}
-              </h3>
-              <p className="text-[10px] sm:text-[11px] text-gray-500 dark:text-dark-muted mt-0.5 sm:mt-1 line-clamp-1">{cat.description}</p>
-              <span className="text-[10px] sm:text-[11px] font-bold text-tea-forest dark:text-emerald-400 mt-1.5 sm:mt-2 inline-flex items-center space-x-1 group-hover:underline">
-                <span>Shop</span>
-                <ArrowRight size={11} />
-              </span>
-            </Link>
-          ))}
-        </div>
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 lg:gap-6">
+            {categories.map((cat) => (
+              <Link
+                key={cat._id}
+                href={`/shop?category=${cat.slug}`}
+                className="group bg-white dark:bg-dark-card rounded-2xl sm:rounded-3xl p-3 sm:p-5 border border-tea-sage/20 dark:border-dark-border hover:border-tea-gold/50 dark:hover:border-amber-500/50 shadow-card dark:shadow-card-dark hover:shadow-luxury dark:hover:shadow-luxury-dark transition-all text-center flex flex-col items-center"
+              >
+                <div className="relative w-full aspect-square rounded-xl sm:rounded-2xl overflow-hidden bg-tea-cream/60 dark:bg-slate-800 mb-2.5 sm:mb-3.5">
+                  <Image
+                    src={
+                      cat.image ||
+                      `/images/icons/${cat.slug}.webp`
+                    }
+                    alt={cat.name}
+                    fill
+                    className="object-cover group-hover:scale-110 transition duration-500"
+                  />
+                </div>
+                <h3 className="font-serif font-bold text-xs sm:text-base text-tea-dark dark:text-dark-text group-hover:text-tea-forest dark:group-hover:text-emerald-400 transition line-clamp-1">
+                  {cat.name}
+                </h3>
+                <p className="text-[10px] sm:text-[11px] text-gray-500 dark:text-dark-muted mt-0.5 sm:mt-1 line-clamp-1">
+                  {cat.description}
+                </p>
+                <span className="text-[10px] sm:text-[11px] font-bold text-tea-forest dark:text-emerald-400 mt-1.5 sm:mt-2 inline-flex items-center space-x-1 group-hover:underline">
+                  <span>Shop</span>
+                  <ArrowRight size={11} />
+                </span>
+              </Link>
+            ))}
+          </div>
+        )}
       </section>
 
       {/* 4. Best Sellers Showcase */}

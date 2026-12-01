@@ -156,7 +156,7 @@ export const HeroBanner: React.FC = () => {
         />
 
         {/* MOBILE & TABLET: Photo starts right at top under transparent navbar, with top readability fade & bottom blend */}
-        <div className="relative lg:hidden w-full h-[290px] sm:h-[360px] z-10 overflow-hidden bg-[#0B3D2E] after:content-[''] after:pointer-events-none after:absolute after:inset-0 after:z-10 after:bg-[linear-gradient(to_bottom,rgba(8,46,34,0.78)_0%,rgba(8,46,34,0.34)_22%,rgba(11,61,46,0)_42%,rgba(11,61,46,0.22)_66%,rgba(11,61,46,0.72)_86%,#0B3D2E_100%)]">
+        <div className="relative revers lg:hidden w-full  h-[290px] sm:h-[360px] z-10 overflow-hidden bg-[#0B3D2E] after:content-[''] after:pointer-events-none after:absolute after:inset-0 after:z-10 after:bg-[linear-gradient(to_bottom,rgba(8,46,34,0.78)_0%,rgba(8,46,34,0.34)_22%,rgba(11,61,46,0)_42%,rgba(11,61,46,0.22)_66%,rgba(11,61,46,0.72)_86%,#0B3D2E_100%)]">
           {heroSlides.map((item, idx) => (
             <motion.div
               key={`sharp-mobile-${item.id}`}
