@@ -220,7 +220,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
                   Pack: {selectedWeight}
                 </span>
               </div>
-              <PureVegBadge size="sm" variant="pill" showText={false} />
             </div>
 
             {/* Dual CTAs with balanced sizes */}
