@@ -74,28 +74,27 @@ export default function AdminProductsPage() {
   };
 
   const openEditModal = (product: Product) => {
-    const categoryId =
-      typeof product.category === 'object' && product.category !== null
-        ? product.category._id
-        : product.category || categories[0]?._id || '';
+  const categoryId: string =
+    typeof product.category === 'string'
+      ? product.category || categories[0]?._id || ''
+      : product.category?._id || categories[0]?._id || '';
 
-    setEditingId(product._id);
-    setFormData({
-      name: product.name || '',
-      category: categoryId,
-      price: Number(product.price) || 0,
-      discountPrice: Number(product.discountPrice) || 0,
-      stock: Number(product.stock) || 0,
-      shortDescription: product.shortDescription || '',
-      description: product.description || '',
-      imageUrl: product.image || product.images?.[0] || DEFAULT_IMAGE,
-      isFeatured: Boolean(product.isFeatured),
-      isBestSeller: Boolean(product.isBestSeller),
-      isCombo: Boolean(product.isCombo),
-    });
-    setShowModal(true);
-  };
-
+  setEditingId(product._id);
+  setFormData({
+    name: product.name || '',
+    category: categoryId,
+    price: Number(product.price) || 0,
+    discountPrice: Number(product.discountPrice) || 0,
+    stock: Number(product.stock) || 0,
+    shortDescription: product.shortDescription || '',
+    description: product.description || '',
+    imageUrl: product.image || product.images?.[0] || DEFAULT_IMAGE,
+    isFeatured: Boolean(product.isFeatured),
+    isBestSeller: Boolean(product.isBestSeller),
+    isCombo: Boolean(product.isCombo),
+  });
+  setShowModal(true);
+};
   const closeModal = () => {
     setShowModal(false);
     setEditingId(null);
