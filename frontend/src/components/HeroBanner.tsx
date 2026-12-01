@@ -45,7 +45,7 @@ const heroSlides: HeroSlide[] = [
   },
   {
     id: 'gulachi-tea',
-    image: '/images/hero/gulachi-green-tea.webp',
+    image: '/images/hero/Sunrise Tea Garden Still Life.png',
     alt: 'Warm golden green tea served with jaggery and fresh green tea leaves on dark wood',
     badge: 'FOR GYM • CARDIO • ACTIVE MORNINGS',
     badgeIcon: Flame,
